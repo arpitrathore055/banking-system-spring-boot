@@ -1,0 +1,19 @@
+package com.banking.frauddetectionservice.Client;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+import java.math.BigDecimal;
+
+@Service
+@FeignClient(name = "account-service",url = "${account.service.url}")
+public interface AccountServiceClient {
+
+    @GetMapping("/api/v1/accounts/{accountNumber}/balance")
+    BigDecimal getAccountBalance(
+            @PathVariable String accountNumber
+    );
+
+}
